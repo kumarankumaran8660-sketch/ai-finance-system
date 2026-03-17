@@ -1,0 +1,30 @@
+def calculate_savings(income,expense):
+
+    return income-expense
+
+
+def financial_score(income,expense):
+
+    ratio = expense/income
+
+    score = (1-ratio)*100
+
+    if score > 75:
+        status="Excellent"
+    elif score > 50:
+        status="Good"
+    elif score > 30:
+        status="Average"
+    else:
+        status="Poor"
+
+    return score,status
+
+
+def budget_plan(income):
+
+    needs = income*0.5
+    wants = income*0.3
+    savings = income*0.2
+
+    return needs,wants,savings

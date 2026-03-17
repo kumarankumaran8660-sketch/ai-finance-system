@@ -1,0 +1,92 @@
+import streamlit as st
+from database import create_tables,add_transaction
+from auth import register,login
+from finance_manager import calculate_savings,financial_score,budget_plan
+from chatbot import financial_chatbot
+from report_generator import create_report
+
+create_tables()
+
+st.title("AI Financial Decision Support System")
+
+menu=["Login","Register"]
+
+choice=st.sidebar.selectbox("Menu",menu)
+
+if choice=="Register":
+
+    user=st.text_input("Username")
+
+    password=st.text_input("Password",type="password")
+
+    if st.button("Register"):
+
+        register(user,password)
+
+        st.success("Account Created")
+
+
+if choice=="Login":
+
+    user=st.text_input("Username")
+
+    password=st.text_input("Password",type="password")
+
+    if st.button("Login"):
+
+        result=login(user,password)
+
+        if result:
+
+            st.success("Login Successful")
+
+            income=st.number_input("Monthly Income")
+
+            expense=st.number_input("Monthly Expense")
+
+            category=st.selectbox(
+                "Expense Category",
+                ["Food","Rent","Travel","Shopping","Entertainment","Other"]
+            )
+
+            if st.button("Analyze"):
+
+                savings=calculate_savings(income,expense)
+
+                score,status=financial_score(income,expense)
+
+                needs,wants,save=budget_plan(income)
+
+                st.write("Savings:",savings)
+
+                st.write("Financial Score:",score)
+
+                st.write("Status:",status)
+
+                st.write("Recommended Needs Budget:",needs)
+
+                st.write("Recommended Wants Budget:",wants)
+
+                st.write("Recommended Savings:",save)
+
+                add_transaction(user,income,expense,category,savings)
+
+                if st.button("Generate Report"):
+
+                    create_report(user,income,expense,savings,score)
+
+                    st.success("Report Generated")
+
+            st.subheader("AI Financial Advisor")
+
+            question=st.text_input("Ask financial advice")
+
+            if st.button("Ask AI"):
+
+                answer=financial_chatbot(question)
+
+                st.write(answer)
+
+        else:
+
+            st.error("Invalid Login")

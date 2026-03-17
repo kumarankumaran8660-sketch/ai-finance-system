@@ -1,0 +1,18 @@
+def financial_chatbot(question):
+
+    question = question.lower()
+
+    if "save money" in question:
+        return "Reduce unnecessary expenses and follow the 50-30-20 rule."
+
+    elif "budget" in question:
+        return "Use the 50% needs, 30% wants, 20% savings budgeting rule."
+
+    elif "investment" in question:
+        return "Consider mutual funds, fixed deposits, or long term investments."
+
+    elif "debt" in question:
+        return "Try to clear high-interest debts first."
+
+    else:
+        return "Track your expenses regularly for better financial planning."

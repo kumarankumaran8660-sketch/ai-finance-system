@@ -1,0 +1,36 @@
+import sqlite3
+
+conn = sqlite3.connect("finance.db", check_same_thread=False)
+cursor = conn.cursor()
+
+def create_tables():
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT,
+        password TEXT
+    )
+    """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS transactions(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT,
+        income REAL,
+        expense REAL,
+        category TEXT,
+        savings REAL
+    )
+    """)
+
+    conn.commit()
+
+def add_transaction(username,income,expense,category,savings):
+
+    cursor.execute(
+        "INSERT INTO transactions(username,income,expense,category,savings) VALUES (?,?,?,?,?)",
+        (username,income,expense,category,savings)
+    )
+
+    conn.commit()

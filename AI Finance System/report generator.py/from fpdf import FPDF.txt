@@ -1,0 +1,23 @@
+from fpdf import FPDF
+
+def create_report(user,income,expense,savings,score):
+
+    pdf = FPDF()
+
+    pdf.add_page()
+
+    pdf.set_font("Arial",size=16)
+
+    pdf.cell(200,10,"AI Financial Report",ln=True)
+
+    pdf.cell(200,10,f"User: {user}",ln=True)
+
+    pdf.cell(200,10,f"Income: {income}",ln=True)
+
+    pdf.cell(200,10,f"Expense: {expense}",ln=True)
+
+    pdf.cell(200,10,f"Savings: {savings}",ln=True)
+
+    pdf.cell(200,10,f"Financial Score: {score}",ln=True)
+
+    pdf.output("financial_report.pdf")

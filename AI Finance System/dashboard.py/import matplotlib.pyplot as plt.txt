@@ -1,0 +1,17 @@
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+def expense_dashboard(data):
+
+    plt.figure()
+
+    sns.barplot(
+        x=data["category"],
+        y=data["expense"]
+    )
+
+    plt.title("Expense Category Analysis")
+
+    plt.xticks(rotation=45)
+
+    plt.show()
